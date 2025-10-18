@@ -1,0 +1,113 @@
+<script>
+  /* Promise (then, catch, finally) , Async- Await , try -catch- throw 
+
+  //“Create a variable called number using let, and assign it the value 10.”
+  let number = 10;
+
+  // Create  a Function
+  function fun() {
+    console.log(`Hey! Developer`);
+  }
+  fun();
+
+  //Create an Array
+  let arr = [1, 2, 3];
+  console.log(arr);
+
+  //Create an Object
+  let obj = {
+    name: "Prakash",
+    age: "25",
+  };
+  console.log(obj);
+
+  let obj1 = {
+    name: "Prakash",
+    age: "25",
+    techStack: [`Angular`, `JAVA`],
+    greet: function () {
+      console.log(`Hey Developer. ..`);
+    },
+  };
+  console.log(obj1);
+
+  //Create a Set
+  let uniqueLetter = new Set([1, 1, 2, 3, 4, 3, 5]);
+  console.log(uniqueLetter);
+
+  //Create a Map
+  let anyTypeOfKey = new Map([
+    ["name", "Prakash"],
+    [2, 25],
+    [{ addres: 1 }, "Bahrampur"],
+  ]);
+  console.log(anyTypeOfKey);
+
+  //Create a Symbol
+  let salary = Symbol();
+  let employe = {
+    name: "Prakash",
+    role: "Developer",
+    [salary]: "20LPA",
+  };
+  console.log(employe);
+  for (key in employe) {
+    console.log(employe[key]);
+  }
+
+
+
+  //Synchronous Asynchronous --setTimeout , setInterval, promise, Async- Await
+  console.log(`Task 1st`);
+  for (let i = 1; i <= 3; i++) {
+    console.log(`Currently in Task 2nd, Stage ${i}`);
+  }
+  console.log(`Task 3rd`);  
+
+
+
+
+  console.log(`Task 1st`);
+  setTimeout(() => console.log(`Task Finished`), 2000);
+  console.log(`Task 2nd`);
+
+
+
+  console.log(`Task 1st`);
+  new Promise((resolve, reject) => {
+    resolve("Worked Finished!");
+  }).then((message) => console.log(message));
+  console.log(`Task 2nd`);
+
+
+  console.log(`Task 1st`);
+  new Promise((resolve, reject) => {
+    resolve("Worked Finished!");
+  }).then((msg) => console.log(msg)).finally(()=>console.log(`Fuck Of`)
+  );
+  new Promise((resolve, reject) => {
+    resolve("Worked Finished!!!");
+  }).then((msg) => console.log(msg));
+  async function look() {
+    const message = await Promise.resolve("Worked Finished!!");
+    console.log(message);
+  }
+  look();
+  console.log("Task 2nd");
+  //Creating a promise
+
+  */
+  const myPromise = new Promise((resolve, reject) => {
+    // let status = true;
+    let status = false;
+    if (status) {
+      resolve("Task Done");
+    } else {
+      reject("Someting Went Wrong!");
+    }
+  });
+  myPromise
+    .then((mess) => console.log(mess))
+    .catch((mess) => console.log(mess))
+    .finally(() => console.log("Fuck Of!"));
+</script>
