@@ -1,0 +1,122 @@
+<script>
+  /*
+  function loggingData(callback) {
+    return new Promise((resolve, reject) => {
+      console.log(`Logging Data`);
+      resolve();
+    });
+  }
+
+  function collectingData(callback) {
+    return new Promise((resolve, reject) => {
+      console.log(`Collecting Data`);
+      reject("Not Fulfilled");
+      //   resolve();
+    });
+  }
+  function approvingData(callback) {
+    return new Promise((resolve, reject) => {
+      console.log(`Approving Data`);
+      resolve();
+    });
+  }
+  function approved() {
+    console.log(`Approved`);
+  }
+
+  async function fun() {
+    await loggingData();
+    await collectingData();
+    await approvingData();
+    await approved();
+  }
+  fun().catch((err) => console.log(err));
+  //   loggingData()
+  //     .then(() => collectingData())
+  //     .then(() => approvingData())
+  //     .then(() => approved())
+  //     .catch((err) => console.log("Caught error:", err));
+
+
+
+// Function that returns a promise
+function getNumberAfter2s() {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      resolve(42); // success
+      // reject("Error happened!"); // failure
+    }, 2000);
+  });
+}
+
+async function showNumber() {
+  try {
+    let num = await getNumberAfter2s();
+    console.log("Got number:", num);
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+showNumber();
+
+
+  async function hello() {
+    return "Hello World!";
+  }
+
+  hello().then((msg) => console.log(msg)); // "Hello World!"
+
+
+  function delay(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  async function demo() {
+    console.log("Start");
+    await delay(2000); // waits for 2 seconds
+    console.log("End after 2s");
+  }
+
+  demo();
+
+
+
+  async function getUser() {
+    try {
+      let res = await fetch("https://invalid.url");
+      let data = await res.json();
+      console.log(data);
+    } catch (err) {
+      console.error("Something went wrong:", err);
+    }
+  }
+      
+  // Function that returns a promise
+  function getNumberAfter2s() {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        resolve(42); // success
+        // reject("Error happened!"); // failure
+      }, 2000);
+    });
+  }
+
+  // used async/await with try/catch
+
+  async function showNumber() {
+    try {
+      let num = await getNumberAfter2s();
+      console.log("Got number:", num);
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  showNumber();
+
+    */
+  setTimeout(() => {
+    console.log("Runs once after 3 seconds");
+  }, 3000);
+</script>

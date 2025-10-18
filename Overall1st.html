@@ -1,0 +1,97 @@
+<script>
+  /*Recursion
+   --A function calls Itself.
+
+  for (let i = 1; i <= 10; i++) {
+    console.log(i);
+  }
+  let i = 1;
+  while (i <= 10) {
+    console.log(i);
+    i++;
+  }
+  i = 1;
+  do {
+    console.log(i);
+    i++;
+  } while (i <= 10);
+
+  function fun(num) {
+    if (num > 10) return;
+    console.log(num);
+    fun(num + 1);
+  }
+  fun(1);
+
+
+  // Synchronous & Asynchronous
+  /*
+  console.log(`A`);
+  console.log(`B`);
+  for (let i = 1; i <= 10; i++) {
+    console.log(i);
+  }
+  console.log(`C`);
+
+
+  console.log(`A`);
+  console.log(`B`);
+  //SetTimeout
+  setTimeout(() => {
+    for (let i = 1; i <= 5; i++) {
+      console.log(i);
+    }
+  }, 2000);
+  console.log(`C`);
+
+
+  console.log("Task 1");
+  let onResolve = (res) => {
+    console.log(res);
+  };
+  new Promise((resolve) => {
+    setTimeout(() => {
+      resolve("Work finished!");
+    }, 2000);
+  }).then(onResolve);
+  console.log("Task 2");
+
+
+  //Callback
+
+  function addNumber(num1, num2) {
+    console.log(`${num1}+${num2}=${num1 + num2}`);
+  }
+  addNumber(25, 25);
+
+  function result(f, s, sum) {
+    console.log(`${f}+${s}=${sum}`);
+  }
+  function addNumber1(num1, num2, Callback) {
+    Callback(num1, num2, num1 + num2);
+  }
+  addNumber1(50, 50, result);
+
+  function greetUser(name, callback) {
+    console.log("Hi " + name);
+    callback();
+  }
+  function sayGoodbye() {
+    console.log("Goodbye!");
+  }
+  greetUser("Alice", sayGoodbye);
+
+
+     function printNumber(callback) {
+    for (let index = 1; index <= 10; index++) {
+      callback(index); // invoke the callback for each number
+    }
+  }
+  // pass a callback function
+  printNumber(function (num) {
+    console.log(num);
+  });
+
+    */
+   
+</script>

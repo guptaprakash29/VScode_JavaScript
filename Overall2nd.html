@@ -1,0 +1,191 @@
+<script>
+  /*Recursion, Synchronous Asynchronous, Callback, Callabck Hell, 
+    Promise, Async Await
+     
+
+  console.log(`Loading Data`);
+  console.log(`Collecting Data`);
+  console.log(`Approving Data`);
+  console.log(`Approved`);
+  
+
+  function loadingData() {
+    console.log(`Loading Data`);
+  }
+  function collectingData() {
+    console.log(`Collecting Data`);
+  }
+  function approvingData() {
+    console.log(`Approving Data`);
+  }
+  function approved() {
+    console.log(`Approved`);
+  }
+  loadingData();
+  collectingData();
+  approvingData();
+  approved();
+
+      setTimeout(() => {
+      console.log(`Loading Data`);
+    },2000);
+
+
+  function loadingData(Callback) {
+    setTimeout(() => {
+      console.log(`Loading Data`);
+    }, 1000);
+    Callback();
+  }
+  function collectingData(callback) {
+    setTimeout(() => {
+      console.log(`Collecting Data`);
+    }, 2000);
+
+    callback();
+  }
+  function approvingData(callback) {
+    setTimeout(() => {
+      console.log(`Approving Data`);
+    }, 3000);
+
+    callback();
+  }
+  function approved() {
+    setTimeout(() => {
+      console.log(`Approved`);
+    }, 4000);
+  }
+  loadingData(function () {
+    collectingData(function () {
+      approvingData(function () {
+        approved();
+      });
+    });
+  });
+
+
+
+  let myPromise = new Promise((resolve, reject) => {
+    let sucess = false;
+    if (sucess) {
+      resolve("Task Completed!");
+    } else {
+      reject("Something Went Wrong!");
+    }
+  });
+  myPromise
+    .then((win) => {
+      console.log(win);
+    })
+    .catch((loss) => {
+      console.log(loss);
+    })
+    .finally(() => {
+      console.log(`finished!`);
+    });
+
+
+  new Promise((resolve, reject) => {
+    resolve(2);
+  })
+    .then((val) => {
+      console.log(val * 2);
+      return val*2;
+    })
+    .then((val) => {
+      console.log(val * 4);
+    });
+
+  let myPromise = new Promise((resolve, reject) => {
+    resolve(2);
+  });
+
+  let first = (val) => {
+    console.log(val * 2);
+    return val * 2;
+  };
+  let second = (val) => {
+    console.log(val * 4);
+    return val * 2;
+  };
+  myPromise.then(first).then(second);
+
+
+  console.log(`Logging Data`);
+  console.log(`Approving Data`);
+  console.log(`Collecting Data`);
+  console.log(`Approved`);
+
+  function loggingData() {
+    console.log(`Logging Data`);
+  }
+  function approvingData() {
+    console.log(`Approving Data`);
+  }
+  function collectingData() {
+    console.log(`Collecting Data`);
+  }
+  function approved() {
+    console.log(`Approved`);
+  }
+  loggingData();
+  approvingData();
+  collectingData();
+  approved();
+
+ 
+
+  function loggingData(callback) {
+    console.log(`Logging Data`);
+    callback();
+  }
+  function approvingData(callback) {
+    console.log(`Approving Data`);
+    callback();
+  }
+  function collectingData(callback) {
+    console.log(`Collecting Data`);
+    callback();
+  }
+  function approved() {
+    console.log(`Approved`);
+  }
+  loggingData(function () {
+    approvingData(function () {
+      collectingData(function () {
+        approved();
+      });
+    });
+  });
+       */
+
+  function loggingData(callback) {
+    return new Promise((resolve, reject) => {
+      console.log(`Logging Data`);
+      resolve();
+    });
+  }
+
+  function collectingData(callback) {
+    return new Promise((resolve, reject) => {
+      console.log(`Collecting Data`);
+      reject("Not Fulfilled");
+    });
+  }
+  function approvingData(callback) {
+    return new Promise((resolve, reject) => {
+      console.log(`Approving Data`);
+      resolve();
+    });
+  }
+  function approved() {
+    console.log(`Approved`);
+  }
+
+  loggingData()
+    .then(() => collectingData())
+    .then(() => approvingData())
+    .then(() => approved())
+    .catch((err) => console.log("Caught error:", err));
+</script>
